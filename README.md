@@ -235,9 +235,10 @@ NEVER fabricate values. If a number isn't in the CSV, say "not measured."
 ## Provenance
 
 - **Lab sources:** Light Labs (Fatty Acid Profile, Heavy Metals, Trace Minerals, Vitamins, Microplastics via EMSL) + Edacious (Full Panel multi-sample averages).
-- **Units convention:** Light Labs reports `g/100g` of whole edible sample → multiplied by 1,000 to get `mg/100g`. Edacious already reports in `mg/100g`. Both bases reflect what is actually eaten (no moisture/fat-fraction correction needed).
-- **Updated:** April 2026. Mercury values were re-pulled from Light Labs' Heavy Metals assay for 13 SKUs that previously showed `< LOQ` on Edacious.
-- **Catalog:** 22 products across 15 farms and 5 categories.
+- **Upstream raw exports:** `../Edacious_Sample_Data/` in the parent `SeatopiaStandards` repo holds the per-product CSV exports straight from Edacious. That folder is the source of truth; the `value_per_100g` column in `product_nutrition.csv` is derived from those exports (arithmetic mean across non-composite samples, `<LOQ` treated as 0). See `../Edacious_Sample_Data/README.md` for the export convention and re-sync workflow.
+- **Units convention:** Light Labs reports `g/100g` of whole edible sample → multiplied by 1,000 to get `mg/100g`. Edacious also reports per 100g (units like `g/100g`, `mg/100g`, `mcg/100g`). Both bases reflect what is actually eaten. **Do not confuse Edacious's "per 100g" panel with Edacious's "per single serving" display (113g) — historically this caused a 1.13× overshoot in `value_per_100g` for several SKUs. The fix template is `../Audit_McFarland_2026-05-13.md`.**
+- **Updated:** May 2026. Two SKUs (`SF-MCF-RBT-BLK-001` McFarland Rainbow Trout, `SF-EST-BRE-SHP-001` Esteros Sea Bream) are fully re-synced against Edacious (96% match rate). The remaining 18 Edacious-linked SKUs are stale and need re-sync — see `../Nutrition_DB_Audit_vs_Edacious_2026-05-18.md` for the per-SKU plan and `../Edacious_Audit_Detail_2026-05-18.tsv` for row-level deltas. Mercury values were previously re-pulled from Light Labs' Heavy Metals assay for 13 SKUs that showed `< LOQ` on Edacious.
+- **Catalog:** 22 products across 15 farms and 5 categories. Note: `superior-fresh-atlantic-salmon` exists in Edacious (12 samples) but has no SKU here yet — flagged in the audit.
 
 For full methodology, COA references, and the complete platform context, see
 the parent project's `SEATOPIA_PROJECT_CONTEXT.md`.
